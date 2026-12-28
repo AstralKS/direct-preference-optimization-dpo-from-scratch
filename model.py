@@ -22,8 +22,12 @@ def softmax(logits, axis=-1):
     y=np.sum(x,axis=axis,keepdims=True)
     return x/y
 
-# Step 3 - gather_token_logprobs (not yet solved)
-# TODO: implement
+# Step 3 - gather_token_logprobs
+def gather_token_logprobs(log_probs, token_ids):
+    # TODO: Extract the log-probability of each observed token from a full vocab log-prob tensor...
+    B,T,V=log_probs.shape
+    token_ids=token_ids[:, :, np.newaxis]
+    return np.take_along_axis(log_probs,token_ids[:,:],axis=-1).squeeze(-1)
 
 # Step 4 - masked_sequence_logprob (not yet solved)
 # TODO: implement
