@@ -14,8 +14,13 @@ def log_softmax(logits, axis=-1):
     y=np.sum(x,axis=axis,keepdims=True)
     return (logits-z-np.log(y))
 
-# Step 2 - softmax (not yet solved)
-# TODO: implement
+# Step 2 - softmax
+def softmax(logits, axis=-1):
+    # TODO: Convert an array of logits into a probability distribution along a given axis
+    z=np.max(logits,axis=axis,keepdims=True)
+    x=np.exp(logits-z)
+    y=np.sum(x,axis=axis,keepdims=True)
+    return x/y
 
 # Step 3 - gather_token_logprobs (not yet solved)
 # TODO: implement
